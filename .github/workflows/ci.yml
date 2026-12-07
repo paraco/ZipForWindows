@@ -1,0 +1,71 @@
+# 빌드·시험 CI
+# macOS 러너는 사용 시간이 리눅스의 10배로 계산되므로:
+# - 코드·프로젝트가 바뀐 PR, main 푸시, 수동 실행에서만 돈다(문서·스크린샷만 바뀌면 건너뜀)
+# - 같은 PR 의 옛 실행은 새 푸시가 오면 취소한다
+name: ci
+
+on:
+  pull_request:
+    paths:
+      - "ZipForWindows/**"
+      - "ZipForWindowsTests/**"
+      - "ZipForWindows.xcodeproj/**"
+      - "Config/**"
+      - ".github/workflows/ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ZipForWindows/**"
+      - "ZipForWindowsTests/**"
+      - "ZipForWindows.xcodeproj/**"
+      - "Config/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 가장 새 안정판 Xcode 고르기
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: 환경
+        run: |
+          xcodebuild -version
+          sw_vers
+
+      - name: 빌드·시험
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild test \
+            -project ZipForWindows.xcodeproj \
+            -scheme ZipForWindows \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            -derivedDataPath build \
+            -resultBundlePath build/TestResults.xcresult \
+            CODE_SIGN_IDENTITY=- \
+            | tee build/xcodebuild.log | grep -E "error:|warning:|Test Case .* failed|Executed|\*\* (TEST|BUILD)"
+
+      - name: 실패하면 결과 올리기
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            build/TestResults.xcresult
+            build/xcodebuild.log
+          retention-days: 7

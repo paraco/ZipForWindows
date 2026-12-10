@@ -60,6 +60,13 @@ nonisolated struct ZipProgress: Sendable {
     }
 }
 
+/// 저장 폴더가 문제인 이유. 다른 폴더를 고르면 해결되는 것들이다.
+nonisolated enum OutputFolderProblem: Sendable, Equatable {
+    case missing
+    case notWritable
+    case cannotCreateTemp
+}
+
 nonisolated enum ZipError: LocalizedError, Sendable {
     case noInputs
     case noFiles
@@ -67,7 +74,15 @@ nonisolated enum ZipError: LocalizedError, Sendable {
     case fileTooLarge(String)
     case archiveTooLarge
     case io(String, String)
+    /// 저장 폴더 문제(폴더 전체 경로를 담아, 화면이 "저장 위치 바꾸기" 를 내놓을 수 있게 한다).
+    case outputFolder(URL, OutputFolderProblem)
     case cancelled
+
+    /// 저장 폴더 문제면 그 폴더. 아니면 nil.
+    var outputFolderURL: URL? {
+        if case .outputFolder(let url, _) = self { return url }
+        return nil
+    }
 
     var errorDescription: String? {
         switch self {
@@ -85,6 +100,16 @@ nonisolated enum ZipError: LocalizedError, Sendable {
             return "취소했습니다."
         case .io(let p, let msg):
             return "'\(p)' 처리 중 오류: \(msg)"
+        case .outputFolder(let url, let problem):
+            let name = url.lastPathComponent.isEmpty ? url.path : url.lastPathComponent
+            switch problem {
+            case .missing:
+                return "'\(name)' 저장 폴더를 찾을 수 없습니다."
+            case .notWritable:
+                return "'\(name)' 저장 폴더에 쓸 권한이 없습니다. 다른 저장 위치를 고르세요."
+            case .cannotCreateTemp:
+                return "'\(name)' 저장 폴더에 임시 파일을 만들 수 없습니다. 다른 저장 위치를 고르세요."
+            }
         }
     }
 }

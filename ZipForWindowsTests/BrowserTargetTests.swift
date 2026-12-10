@@ -421,14 +421,19 @@ extension ZipBuilderOptionsTests {
         try fm.setAttributes([.posixPermissions: 0o555], ofItemAtPath: out.path)
         defer { try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: out.path) }
         XCTAssertThrowsError(try ZipBuilder().build(inputs: [f], options: ZipOptions(outputDirectory: out))) { e in
-            guard case ZipError.io(_, let msg) = e else { return XCTFail("\(e)") }
-            XCTAssertTrue(msg.contains("권한"), msg)
+            guard case ZipError.outputFolder(let url, .notWritable) = e else { return XCTFail("\(e)") }
+            XCTAssertEqual(url.standardizedFileURL.path, out.standardizedFileURL.path)
+            XCTAssertTrue(e.localizedDescription.contains("권한"), e.localizedDescription)
             XCTAssertTrue(e.localizedDescription.contains("ro"))
         }
         XCTAssertEqual(try fm.contentsOfDirectory(atPath: out.path), [])
         // 없는 폴더
-        XCTAssertThrowsError(try ZipBuilder().build(inputs: [f], options: ZipOptions(outputDirectory: root.appendingPathComponent("없음")))) { e in
+        let missing = root.appendingPathComponent("없음")
+        XCTAssertThrowsError(try ZipBuilder().build(inputs: [f], options: ZipOptions(outputDirectory: missing))) { e in
+            guard case ZipError.outputFolder(let url, .missing) = e else { return XCTFail("\(e)") }
+            XCTAssertEqual(url.standardizedFileURL.path, missing.standardizedFileURL.path)
             XCTAssertTrue(e.localizedDescription.contains("찾을 수 없습니다"))
+            XCTAssertTrue(e.localizedDescription.contains("없음"))
         }
     }
 
@@ -460,4 +465,50 @@ final class ProgressLog: @unchecked Sendable {
     private var list: [ZipProgress] = []
     func add(_ p: ZipProgress) { lock.lock(); list.append(p); lock.unlock() }
     var items: [ZipProgress] { lock.lock(); defer { lock.unlock() }; return list }
+}
+
+// MARK: - 저장 폴더 고르기
+
+@MainActor
+final class ChooseCustomDirectoryTests: XCTestCase {
+    func testPickedFolderIsApplied() {
+        let dir = URL(fileURLWithPath: "/tmp/zfw-picked")
+        var calls = 0
+        let m = TargetListModel(folderPicker: { calls += 1; return dir })
+        XCTAssertTrue(m.chooseCustomDirectory())
+        XCTAssertEqual(calls, 1, "창은 정확히 한 번")
+        XCTAssertEqual(m.customDirectory, dir)
+        XCTAssertEqual(m.saveKind, .custom)
+    }
+
+    func testAlreadyCustomStillOpensPicker() {
+        let first = URL(fileURLWithPath: "/tmp/zfw-a")
+        let second = URL(fileURLWithPath: "/tmp/zfw-b")
+        var queue = [first, second]
+        var calls = 0
+        let m = TargetListModel(folderPicker: { calls += 1; return queue.removeFirst() })
+        m.chooseCustomDirectory()
+        XCTAssertEqual(m.saveKind, .custom)
+        XCTAssertTrue(m.chooseCustomDirectory())
+        XCTAssertEqual(calls, 2)
+        XCTAssertEqual(m.customDirectory, second)
+    }
+
+    func testCancelChangesNothing() {
+        var calls = 0
+        let m = TargetListModel(folderPicker: { calls += 1; return nil })
+        m.saveKind = .desktop
+        XCTAssertFalse(m.chooseCustomDirectory())
+        XCTAssertEqual(calls, 1)
+        XCTAssertEqual(m.saveKind, .desktop)
+        XCTAssertNil(m.customDirectory)
+
+        // 이미 .custom 인 상태에서 취소해도 그대로
+        let kept = URL(fileURLWithPath: "/tmp/zfw-kept")
+        m.saveKind = .custom
+        m.customDirectory = kept
+        XCTAssertFalse(m.chooseCustomDirectory())
+        XCTAssertEqual(m.saveKind, .custom)
+        XCTAssertEqual(m.customDirectory, kept)
+    }
 }

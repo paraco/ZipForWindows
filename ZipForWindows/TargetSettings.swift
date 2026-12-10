@@ -22,6 +22,22 @@ struct TargetSettings: View {
             set: { target.customName = $0 })
     }
 
+    /// `.custom` 을 고르면 폴더 고르기 창을 연다(취소하면 선택은 그대로).
+    private var saveKindBinding: Binding<SaveKind> {
+        Binding(
+            get: { target.saveKind },
+            set: { new in
+                if new == .custom { target.chooseCustomDirectory() }
+                else { target.saveKind = new }
+            })
+    }
+
+    /// 저장 폴더 문제로 실패했고, 지금 미리보기의 저장 폴더가 그 폴더와 같을 때만 true.
+    private func isFailedFolder(_ previewURL: URL) -> Bool {
+        guard case .failed(let f) = zip.state, let bad = f.saveFolder else { return false }
+        return PathKey.key(previewURL.deletingLastPathComponent()) == PathKey.key(bad)
+    }
+
     var body: some View {
         let preview = target.preview
         VStack(alignment: .leading, spacing: 8) {
@@ -51,7 +67,7 @@ struct TargetSettings: View {
             }
             HStack(spacing: 8) {
                 Text("저장").font(.caption).foregroundStyle(Theme.concrete.opacity(0.65)).frame(width: 28, alignment: .leading)
-                Picker("저장", selection: $target.saveKind) {
+                Picker("저장", selection: saveKindBinding) {
                     ForEach(SaveKind.allCases) { Text($0.title).tag($0) }
                 }
                 .labelsHidden()
@@ -66,6 +82,12 @@ struct TargetSettings: View {
                     .truncationMode(.middle)
                     .padding(.leading, 36)
                     .help(preview.url.deletingLastPathComponent().path)
+                if isFailedFolder(preview.url) {
+                    Label("이 폴더에 저장할 수 없습니다", systemImage: "exclamationmark.triangle")
+                        .font(.caption)
+                        .foregroundStyle(Theme.live)
+                        .padding(.leading, 36)
+                }
             }
             Button {
                 zip.start(target.urls, options: target.options(currentFolder: browser.currentURL))
@@ -79,27 +101,11 @@ struct TargetSettings: View {
             .accessibilityLabel("압축 실행")
         }
         .padding(12)
-        .onChange(of: target.saveKind) { old, new in
-            guard new == .custom else { return }
-            if let dir = pickFolder() { target.customDirectory = dir }
-            else { target.saveKind = old == .custom ? .source : old }
-        }
         // 대상·이름·저장 위치·왼쪽 폴더·작업 상태가 바뀔 때만 미리보기를 다시 계산한다(그릴 때마다 디스크를 보지 않는다)
         .task(id: PreviewKey(
             keys: target.items.map(\.key), name: target.customName, kind: target.saveKind,
             custom: target.customDirectory, folder: browser.currentURL.path, phase: zip.phase)) {
             target.refreshPreview(currentFolder: browser.currentURL)
         }
-    }
-
-    private func pickFolder() -> URL? {
-        let panel = NSOpenPanel()
-        panel.canChooseFiles = false
-        panel.canChooseDirectories = true
-        panel.canCreateDirectories = true
-        panel.allowsMultipleSelection = false
-        panel.prompt = "선택"
-        panel.message = "zip 을 저장할 폴더를 고르세요"
-        return panel.runModal() == .OK ? panel.url : nil
     }
 }

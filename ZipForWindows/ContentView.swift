@@ -40,7 +40,7 @@ struct ContentView: View {
             }
             .frame(maxHeight: .infinity)
             panelDivider
-            BottomPanel(zip: zip, collapsed: $panelCollapsed)
+            BottomPanel(zip: zip, target: target, collapsed: $panelCollapsed)
                 .frame(height: bottomHeight)
         }
         .ignoresSafeArea(.container, edges: .top)   // 제목줄을 숨긴 뒤에도 남는 띠를 툴바가 쓰게(신호등과 같은 줄)

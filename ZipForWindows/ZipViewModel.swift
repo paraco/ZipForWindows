@@ -6,11 +6,17 @@ import AppKit
 final class ZipViewModel: ObservableObject {
     static let shared = ZipViewModel()
 
+    /// 실패 화면에 쓰는 정보. `saveFolder` 는 저장 폴더 문제일 때만 값이 있다(다른 폴더를 고르면 해결되는 경우).
+    struct ZipFailure {
+        let message: String
+        let saveFolder: URL?
+    }
+
     enum State {
         case idle
         case working(ZipProgress)
         case finished(ZipReport)
-        case failed(String)
+        case failed(ZipFailure)
         case cancelled
     }
 
@@ -82,7 +88,7 @@ final class ZipViewModel: ObservableObject {
                     self.state = .finished(r)
                 case .failure(let e):
                     if case ZipError.cancelled = e { self.state = .cancelled }
-                    else { self.state = .failed(e.localizedDescription) }
+                    else { self.state = .failed(ZipFailure(message: e.localizedDescription, saveFolder: (e as? ZipError)?.outputFolderURL)) }
                 }
                 self.task = nil
             }

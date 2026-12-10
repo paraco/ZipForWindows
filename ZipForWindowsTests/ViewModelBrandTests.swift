@@ -45,10 +45,31 @@ final class ZipViewModelTests: XCTestCase {
         let model = ZipViewModel()
         XCTAssertTrue(model.start([d]))
         try await waitUntil(model) { !$0.isWorking }
-        guard case .failed(let msg) = model.state else { return XCTFail("\(model.phase)") }
-        XCTAssertFalse(msg.isEmpty)
+        guard case .failed(let failure) = model.state else { return XCTFail("\(model.phase)") }
+        XCTAssertFalse(failure.message.isEmpty)
+        XCTAssertNil(failure.saveFolder, "저장 폴더 문제가 아니면 nil")
         model.reset()
         XCTAssertEqual(model.phase, .idle)
+    }
+
+    func testSaveFolderFailureCarriesFolder() async throws {
+        let f = root.appendingPathComponent("a.txt")
+        try Data("hello".utf8).write(to: f)
+        let missing = root.appendingPathComponent("없는폴더")
+        let model = ZipViewModel()
+        XCTAssertTrue(model.start([f], options: ZipOptions(outputDirectory: missing)))
+        try await waitUntil(model) { !$0.isWorking }
+        guard case .failed(let failure) = model.state else { return XCTFail("\(model.phase)") }
+        XCTAssertEqual(failure.saveFolder?.standardizedFileURL.path, missing.standardizedFileURL.path)
+        XCTAssertTrue(failure.message.contains("없는폴더"))
+    }
+
+    func testOtherErrorHasNoSaveFolder() async throws {
+        let model = ZipViewModel(runner: { _, _, _ in throw ZipError.noFiles })
+        XCTAssertTrue(model.start([root.appendingPathComponent("a.txt")]))
+        try await waitUntil(model) { !$0.isWorking }
+        guard case .failed(let failure) = model.state else { return XCTFail("\(model.phase)") }
+        XCTAssertNil(failure.saveFolder)
     }
 
     func testCancelAndBusyNotice() async throws {

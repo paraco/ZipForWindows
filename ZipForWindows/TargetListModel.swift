@@ -54,10 +54,14 @@ final class TargetListModel: ObservableObject {
     @Published private(set) var preview: (url: URL, collided: Bool)?
 
     private let isLocked: @MainActor () -> Bool
+    /// 저장 폴더를 고르는 함수(취소하면 nil). 시험에서 바꿔 끼운다.
+    private let folderPicker: @MainActor () -> URL?
     private var noticeTask: Task<Void, Never>?
 
-    init(isLocked: @escaping @MainActor () -> Bool = { false }) {
+    init(isLocked: @escaping @MainActor () -> Bool = { false },
+         folderPicker: @escaping @MainActor () -> URL? = TargetListModel.pickFolderWithPanel) {
         self.isLocked = isLocked
+        self.folderPicker = folderPicker
     }
 
     var urls: [URL] { items.map(\.url) }
@@ -211,6 +215,31 @@ final class TargetListModel: ObservableObject {
         case .desktop: return FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask).first
         case .custom: return customDirectory
         }
+    }
+
+    /// 저장 폴더를 새로 고른다. 고르면 `customDirectory` 와 `saveKind = .custom` 을 바꾸고 true.
+    /// 취소하면 아무것도 바꾸지 않고 false(이미 `.custom` 이어도 창은 다시 연다).
+    @discardableResult
+    func chooseCustomDirectory() -> Bool {
+        guard let dir = folderPicker() else {
+            objectWillChange.send()   // Picker 가 이전 선택으로 다시 그려지게
+            return false
+        }
+        customDirectory = dir
+        saveKind = .custom
+        return true
+    }
+
+    /// 기본 폴더 고르기 창(NSOpenPanel).
+    static func pickFolderWithPanel() -> URL? {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = true
+        panel.allowsMultipleSelection = false
+        panel.prompt = "선택"
+        panel.message = "zip 을 저장할 폴더를 고르세요"
+        return panel.runModal() == .OK ? panel.url : nil
     }
 
     func options(currentFolder: URL) -> ZipOptions {

@@ -188,14 +188,14 @@ nonisolated struct ZipBuilder: Sendable {
         let fm = FileManager.default
         var outIsDir: ObjCBool = false
         guard fm.fileExists(atPath: outDir.path, isDirectory: &outIsDir), outIsDir.boolValue else {
-            throw ZipError.io(outDir.lastPathComponent, "저장 폴더를 찾을 수 없습니다.")
+            throw ZipError.outputFolder(outDir, .missing)
         }
         guard fm.isWritableFile(atPath: outDir.path) else {
-            throw ZipError.io(outDir.lastPathComponent, "저장 폴더에 쓸 권한이 없습니다. 다른 저장 위치를 고르세요.")
+            throw ZipError.outputFolder(outDir, .notWritable)
         }
         try? fm.removeItem(at: partURL)
         guard fm.createFile(atPath: partURL.path, contents: nil) else {
-            throw ZipError.io(partURL.lastPathComponent, "임시 파일을 만들 수 없습니다.")
+            throw ZipError.outputFolder(outDir, .cannotCreateTemp)
         }
 
         do {

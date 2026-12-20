@@ -3,6 +3,7 @@ import SwiftUI
 /// 아래 패널: 대기 · 작업 중 · 완료 · 오류 · 취소. 높이는 ContentView 의 가운데 나눔선으로 조절한다.
 struct BottomPanel: View {
     @ObservedObject var zip: ZipViewModel
+    @ObservedObject var target: TargetListModel
     @Binding var collapsed: Bool
 
     var body: some View {
@@ -15,7 +16,7 @@ struct BottomPanel: View {
                     case .idle: IdlePanel(zip: zip)
                     case .working(let p): WorkingPanel(zip: zip, progress: p)
                     case .finished(let r): FinishedPanel(zip: zip, report: r)
-                    case .failed(let m): FailedPanel(zip: zip, message: m)
+                    case .failed(let f): FailedPanel(zip: zip, target: target, failure: f)
                     case .cancelled: CancelledPanel(zip: zip)
                     }
                 }
@@ -217,7 +218,37 @@ private struct FinishedPanel: View {
 
 private struct FailedPanel: View {
     @ObservedObject var zip: ZipViewModel
-    let message: String
+    @ObservedObject var target: TargetListModel
+    let failure: ZipViewModel.ZipFailure
+    /// 문구의 실제 높이(스크롤 영역이 이보다 커지지 않게 한다).
+    @State private var messageHeight: CGFloat = 0
+
+    private var messageText: some View {
+        Text(failure.message)
+            .foregroundStyle(Theme.concrete)
+            .textSelection(.enabled)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var buttons: some View {
+        HStack(spacing: 8) {
+            if failure.saveFolder != nil {
+                Button("저장 위치 바꾸기") {
+                    // 고르면 오류 화면을 닫는다(자동으로 다시 압축하지 않는다). 취소하면 오류 화면 유지.
+                    if target.chooseCustomDirectory() { zip.reset() }
+                }
+                .buttonStyle(FilledButtonStyle())
+                .accessibilityLabel("저장 위치 바꾸기")
+                Button("확인") { zip.reset() }
+                    .buttonStyle(OutlineButtonStyle())
+                    .accessibilityLabel("오류 닫기")
+            } else {
+                Button("확인") { zip.reset() }
+                    .buttonStyle(OutlineButtonStyle())
+                    .accessibilityLabel("오류 닫기")
+            }
+        }
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -225,16 +256,16 @@ private struct FailedPanel: View {
                 .font(.system(size: 22))
                 .foregroundStyle(Theme.live)
                 .accessibilityLabel("오류")
+            // 문구는 제 높이만큼만 차지하고 버튼이 바로 아래에 온다. 패널이 낮아 안 들어갈 때만 문구가 스크롤되고 버튼은 남는다.
             VStack(alignment: .leading, spacing: 10) {
                 ScrollView {
-                    Text(message)
-                        .foregroundStyle(Theme.concrete)
-                        .textSelection(.enabled)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    messageText
+                        .fixedSize(horizontal: false, vertical: true)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { messageHeight = $0 }
                 }
-                Button("확인") { zip.reset() }
-                    .buttonStyle(OutlineButtonStyle())
-                    .accessibilityLabel("오류 닫기")
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(maxHeight: messageHeight)
+                buttons
             }
         }
     }

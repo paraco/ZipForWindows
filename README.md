@@ -41,3 +41,8 @@ xcodebuild -project ZipForWindows.xcodeproj -scheme ZipForWindows -configuration
 ```
 - macOS 14 or later, no external packages, sandbox off (so it can write a zip to any folder), local signing only (`-`).
 - Dropping onto the Dock icon works through the document type declarations (`public.item`, `public.folder`) in `Config/Info.plist`.
+
+## License
+The code is released under the [MIT License](LICENSE).
+
+Brand assets are not covered by the MIT License: the MoruLab name, the logo and symbol files in `Brand/`, and the images in `ZipForWindows/Assets.xcassets/AppIcon.appiconset/` and `ZipForWindows/Assets.xcassets/MoruSymbol.imageset/`. All rights to them are reserved. If you redistribute a modified version, replace them with your own.

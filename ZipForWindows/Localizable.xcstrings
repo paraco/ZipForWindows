@@ -232,7 +232,7 @@
         }
       }
     },
-    "Cancelled" : {
+    "Canceled" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
@@ -242,7 +242,7 @@
         }
       }
     },
-    "Cancelled." : {
+    "Canceled." : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
@@ -392,7 +392,7 @@
         }
       }
     },
-    "Compression --" : {
+    "Compression: --" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
@@ -402,7 +402,7 @@
         }
       }
     },
-    "Compression -- (larger than original)" : {
+    "Compression: -- (larger than original)" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
@@ -1162,7 +1162,7 @@
         }
       }
     },
-    "Saved %lld name(s) in Windows-style NFC (e.g. Korean)" : {
+    "Normalized %lld name(s) to NFC for Windows (e.g. Korean)" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
@@ -1272,7 +1272,7 @@
         }
       }
     },
-    "Skipped items already in the list: %lld" : {
+    "Skipped %lld items already in the list" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {

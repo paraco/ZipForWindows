@@ -131,7 +131,7 @@ struct ResultLists: View {
                     Image(systemName: "info.circle")
                         .foregroundStyle(Theme.orangeLight)
                         .accessibilityHidden(true)
-                    Text("Saved \(report.nfcNormalizedCount) name(s) in Windows-style NFC (e.g. Korean)")
+                    Text("Normalized \(report.nfcNormalizedCount) name(s) to NFC for Windows (e.g. Korean)")
                         .font(.callout)
                         .foregroundStyle(Theme.concrete.opacity(0.85))
                 }

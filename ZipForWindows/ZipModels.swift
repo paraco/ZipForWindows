@@ -32,7 +32,7 @@ nonisolated struct ZipReport: Sendable {
     let warnings: [String]
 }
 
-/// 출력 위치·이름 지정. 비워 두면 기존 자동 규칙(첫 항목의 상위 폴더, 항목 하나면 그 이름·여럿이면 `압축`).
+/// 출력 위치·이름 지정. 비워 두면 기존 자동 규칙(첫 항목의 상위 폴더, 항목 하나면 그 이름·여럿이면 `Archive`, 한국어 화면에서는 `압축`).
 nonisolated struct ZipOptions: Sendable, Equatable {
     var outputDirectory: URL?
     /// `.zip` 을 뺀 이름(붙어 있어도 떼고, 이름 자체도 정리한다).
@@ -97,7 +97,7 @@ nonisolated enum ZipError: LocalizedError, Sendable {
         case .archiveTooLarge:
             return String(localized: "The whole zip reaches the 4 GB limit. zip64 is not supported, so it can’t be created. Please compress in smaller parts.")
         case .cancelled:
-            return String(localized: "Cancelled.")
+            return String(localized: "Canceled.")
         case .io(let p, let msg):
             return String(localized: "Error while processing '\(p)': \(msg)")
         case .outputFolder(let url, let problem):

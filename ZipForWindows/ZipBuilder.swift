@@ -138,7 +138,7 @@ nonisolated struct ZipBuilder: Sendable {
 
     // MARK: - 출력 이름
 
-    /// 이름 칸에 적은 글자를 zip 이름(확장자 없음)으로 정리한다. `.zip` 은 떼고, 경로 구분자·Windows 금지 문자는 고친다. 비면 `압축`.
+    /// 이름 칸에 적은 글자를 zip 이름(확장자 없음)으로 정리한다. `.zip` 은 떼고, 경로 구분자·Windows 금지 문자는 고친다. 비면 `Archive`(한국어 화면에서는 `압축`).
     static func cleanBaseName(_ raw: String) -> String {
         var name = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         while name.lowercased().hasSuffix(".zip") { name = String(name.dropLast(4)) }

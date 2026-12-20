@@ -50,10 +50,10 @@ struct SidebarView: View {
         func dir(_ d: FileManager.SearchPathDirectory) -> URL { fm.urls(for: d, in: .userDomainMask).first ?? home }
         // 폴더가 없어 홈으로 대체되는 항목은 홈과 겹치므로 뺀다
         let all = [
-            SidebarEntry(name: "홈", symbol: "house", url: home),
-            SidebarEntry(name: "데스크탑", symbol: "menubar.dock.rectangle", url: dir(.desktopDirectory)),
-            SidebarEntry(name: "문서", symbol: "doc", url: dir(.documentDirectory)),
-            SidebarEntry(name: "다운로드", symbol: "arrow.down.circle", url: dir(.downloadsDirectory)),
+            SidebarEntry(name: String(localized: "Home"), symbol: "house", url: home),
+            SidebarEntry(name: String(localized: "Desktop"), symbol: "menubar.dock.rectangle", url: dir(.desktopDirectory)),
+            SidebarEntry(name: String(localized: "Documents"), symbol: "doc", url: dir(.documentDirectory)),
+            SidebarEntry(name: String(localized: "Downloads"), symbol: "arrow.down.circle", url: dir(.downloadsDirectory)),
         ]
         var seen = Set<String>()
         return all.filter { seen.insert($0.url.standardizedFileURL.path).inserted }
@@ -62,8 +62,8 @@ struct SidebarView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                section("즐겨찾기", favorites)
-                if !volumes.volumes.isEmpty { section("위치", volumes.volumes) }
+                section(String(localized: "Favorites"), favorites)
+                if !volumes.volumes.isEmpty { section(String(localized: "Locations"), volumes.volumes) }
             }
             .padding(10)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -97,7 +97,7 @@ struct SidebarView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("사이드바 \(e.name)")
+                .accessibilityLabel("Sidebar \(e.name)")
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }

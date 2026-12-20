@@ -400,11 +400,11 @@ final class ZipBuilderTests: ZipTestCase {
         XCTAssertTrue(leftovers.isEmpty)
     }
 
-    func testMultipleInputsNamedAtchuk() throws {
+    func testMultipleInputsNamedArchive() throws {
         let a = try makeFile("a.txt", text: "a")
         let b = try makeFile("b.txt", text: "b")
         let r = try ZipBuilder().build(inputs: [a, b])
-        XCTAssertEqual(r.zipURL.lastPathComponent, "압축.zip")
+        XCTAssertEqual(r.zipURL.lastPathComponent, "Archive.zip")
         let entries = try assertValid(r.zipURL)
         XCTAssertEqual(names(entries), ["a.txt", "b.txt"])
     }
@@ -463,7 +463,7 @@ final class ZipBuilderTests: ZipTestCase {
         try makeFile("\(part)/\(part)/\(part)/\(part)/\(part).txt", text: "x")
         let r = try ZipBuilder().build(inputs: [root.appendingPathComponent(part)])
         XCTAssertEqual(r.warnings.count, 1, "\(r.warnings)")
-        XCTAssertTrue(r.warnings[0].contains("경로가"))
+        XCTAssertTrue(r.warnings[0].contains("characters long"))
         _ = try assertValid(r.zipURL)
     }
 

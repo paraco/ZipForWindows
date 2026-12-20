@@ -1,0 +1,27 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윈도우용 압축"
+          }
+        }
+      }
+    },
+    "File or Folder" : {
+      "comment" : "Document type name (CFBundleTypeName) in Config/Info.plist",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 또는 폴더"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -85,7 +85,7 @@ final class ZipViewModelTests: XCTestCase {
         // 작업 중 새 입력은 시작하지 않고 안내만
         XCTAssertFalse(model.start([f]))
         XCTAssertNotNil(model.busyNotice)
-        XCTAssertTrue(model.busyNotice!.contains("지금 압축 중입니다"))
+        XCTAssertTrue(model.busyNotice!.contains("Compression is in progress"))
         model.reset()                          // 작업 중에는 빈 상태로 돌아가지 않는다
         XCTAssertEqual(model.phase, .working)
         model.cancel()

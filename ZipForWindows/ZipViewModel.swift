@@ -63,12 +63,12 @@ final class ZipViewModel: ObservableObject {
     func start(_ urls: [URL], options: ZipOptions = ZipOptions()) -> Bool {
         guard !urls.isEmpty else { return false }
         if isWorking {
-            busyNotice = "지금 압축 중입니다. 끝난 뒤 다시 놓아 주세요."
+            busyNotice = String(localized: "Compression is in progress. Please drop again when it finishes.")
             return false
         }
         busyNotice = nil
         startedAt = Date()
-        state = .working(ZipProgress(current: "준비 중…", done: 0, total: 0))
+        state = .working(ZipProgress(current: String(localized: "Preparing…"), done: 0, total: 0))
         let runner = self.runner
         let progress: @Sendable (ZipProgress) -> Void = { [weak self] p in
             DispatchQueue.main.async {

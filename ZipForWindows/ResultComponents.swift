@@ -62,7 +62,7 @@ struct RenameRow: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "arrow.right")
                     .foregroundStyle(Theme.orange)
-                    .accessibilityLabel("에서")
+                    .accessibilityLabel("to")
                 Text(rename.renamed)
                     .lineLimit(1)
                     .truncationMode(.middle)
@@ -77,7 +77,7 @@ struct RenameRow: View {
         }
         .help("\(rename.original) → \(rename.renamed)\n\(rename.reason)")
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(rename.original) 에서 \(rename.renamed) 로. 이유: \(rename.reason)")
+        .accessibilityLabel("\(rename.original) renamed to \(rename.renamed). Reason: \(rename.reason)")
     }
 }
 
@@ -118,9 +118,9 @@ struct ResultLists: View {
 
     private func title(_ t: Tab) -> String {
         switch t {
-        case .renamed: return "바뀐 이름 \(report.renamed.count)"
-        case .skipped: return "건너뜀 \(report.skipped.count)"
-        case .warnings: return "경고 \(report.warnings.count)"
+        case .renamed: return String(localized: "Renamed \(report.renamed.count)")
+        case .skipped: return String(localized: "Skipped \(report.skipped.count)")
+        case .warnings: return String(localized: "Warnings \(report.warnings.count)")
         }
     }
 
@@ -131,32 +131,32 @@ struct ResultLists: View {
                     Image(systemName: "info.circle")
                         .foregroundStyle(Theme.orangeLight)
                         .accessibilityHidden(true)
-                    Text("한글 등 이름 \(report.nfcNormalizedCount)개를 Windows 방식(NFC)으로 저장했습니다")
+                    Text("Saved \(report.nfcNormalizedCount) name(s) in Windows-style NFC (e.g. Korean)")
                         .font(.callout)
                         .foregroundStyle(Theme.concrete.opacity(0.85))
                 }
                 .accessibilityElement(children: .combine)
             }
-            Picker("목록", selection: $tab) {
+            Picker("List", selection: $tab) {
                 ForEach(Tab.allCases) { Text(title($0)).tag($0) }
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            .accessibilityLabel("결과 목록 고르기")
+            .accessibilityLabel("Choose result list")
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 8) {
                     switch tab {
                     case .renamed:
-                        if report.renamed.isEmpty { emptyNote("바뀐 이름이 없습니다") }
+                        if report.renamed.isEmpty { emptyNote(String(localized: "No renamed items")) }
                         ForEach(Array(report.renamed.enumerated()), id: \.offset) { _, r in RenameRow(rename: r) }
                     case .skipped:
-                        if report.skipped.isEmpty { emptyNote("건너뛴 항목이 없습니다") }
+                        if report.skipped.isEmpty { emptyNote(String(localized: "No skipped items")) }
                         ForEach(Array(report.skipped.enumerated()), id: \.offset) { _, s in
                             DetailRow(title: s.path, detail: s.reason)
                         }
                     case .warnings:
-                        if report.warnings.isEmpty { emptyNote("경고가 없습니다") }
+                        if report.warnings.isEmpty { emptyNote(String(localized: "No warnings")) }
                         ForEach(Array(report.warnings.enumerated()), id: \.offset) { _, w in
                             DetailRow(title: w, detail: nil)
                         }

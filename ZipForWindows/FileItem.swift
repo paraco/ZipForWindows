@@ -40,7 +40,7 @@ nonisolated struct FileItem: Identifiable, Hashable, Sendable {
         self.isHidden = name.hasPrefix(".") || (v?.isHidden ?? false)
         self.modDate = v?.contentModificationDate
         self.size = rawDir ? nil : v?.fileSize.map { Int64($0) }
-        self.kind = v?.localizedTypeDescription ?? (isDirectory ? "폴더" : "문서")
+        self.kind = v?.localizedTypeDescription ?? (isDirectory ? String(localized: "Folder") : String(localized: "Document"))
         self.renameReasons = NameSanitizer.sanitize(name).reasons
     }
 

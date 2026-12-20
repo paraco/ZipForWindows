@@ -3,7 +3,7 @@
 A macOS app that makes zip files Windows can open cleanly. Zips made with the built-in macOS compressor can lose files or show garbled names when extracted on Windows.
 Drag files or folders onto the window or the Dock icon, and the app creates a zip that extracts safely on Windows.
 
-The app's interface is in Korean.
+The app's interface is in English and Korean. It follows the macOS language setting.
 
 ## What it fixes
 - The built-in macOS compressor does not set the UTF-8 flag (bit 11) in the zip. This app always sets it, in both the local headers and the central directory.
@@ -22,7 +22,7 @@ Renamed names, skipped items and warnings are all shown on the result screen. Na
 and symbolic links are skipped, not followed. Other hidden files (such as `.gitignore`) are included.
 
 ## Output
-- The zip is created in the parent folder of the first item. With one item it is named `<name>.zip`; with several items it is named `압축.zip` ("compressed").
+- The zip is created in the parent folder of the first item. With one item it is named `<name>.zip`; with several items it is named `Archive.zip` (`압축.zip` when the Mac's language is Korean).
 - If a file with that name already exists, the app does not overwrite it and creates `<name> 2.zip`, `<name> 3.zip` instead.
 - The zip is first written under a temporary name (`.<name>.zip.part`) and renamed on success. On failure the temporary file is deleted.
 - If no files end up in the zip (for example, a folder holding only `.DS_Store`, or only empty folders were chosen), it is treated as an error.

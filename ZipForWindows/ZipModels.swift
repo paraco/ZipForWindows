@@ -87,28 +87,28 @@ nonisolated enum ZipError: LocalizedError, Sendable {
     var errorDescription: String? {
         switch self {
         case .noInputs:
-            return "압축할 파일이나 폴더가 없습니다."
+            return String(localized: "There are no files or folders to compress.")
         case .noFiles:
-            return "압축에 담을 파일이 없습니다. (.DS_Store·._* 같은 macOS 메타데이터와 심볼릭 링크는 제외됩니다.)"
+            return String(localized: "There are no files to add to the archive. (macOS metadata such as .DS_Store and ._*, and symbolic links, are excluded.)")
         case .tooManyEntries(let n):
-            return "항목이 \(n)개로 너무 많습니다. zip64 는 지원하지 않아 한 zip 에 65,535개까지만 담을 수 있습니다. 나눠서 압축해 주세요."
+            return String(localized: "Too many items (\(n)). zip64 is not supported, so one zip can hold at most 65,535 entries. Please compress in smaller parts.")
         case .fileTooLarge(let p):
-            return "'\(p)' 의 크기가 4 GB 한계에 이릅니다. zip64 는 지원하지 않아 만들 수 없습니다."
+            return String(localized: "'\(p)' reaches the 4 GB limit. zip64 is not supported, so it can’t be created.")
         case .archiveTooLarge:
-            return "zip 전체 크기가 4 GB 한계에 이릅니다. zip64 는 지원하지 않아 만들 수 없습니다. 나눠서 압축해 주세요."
+            return String(localized: "The whole zip reaches the 4 GB limit. zip64 is not supported, so it can’t be created. Please compress in smaller parts.")
         case .cancelled:
-            return "취소했습니다."
+            return String(localized: "Cancelled.")
         case .io(let p, let msg):
-            return "'\(p)' 처리 중 오류: \(msg)"
+            return String(localized: "Error while processing '\(p)': \(msg)")
         case .outputFolder(let url, let problem):
             let name = url.lastPathComponent.isEmpty ? url.path : url.lastPathComponent
             switch problem {
             case .missing:
-                return "'\(name)' 저장 폴더를 찾을 수 없습니다."
+                return String(localized: "The save folder '\(name)' could not be found.")
             case .notWritable:
-                return "'\(name)' 저장 폴더에 쓸 권한이 없습니다. 다른 저장 위치를 고르세요."
+                return String(localized: "You don’t have permission to write to the save folder '\(name)'. Choose a different save location.")
             case .cannotCreateTemp:
-                return "'\(name)' 저장 폴더에 임시 파일을 만들 수 없습니다. 다른 저장 위치를 고르세요."
+                return String(localized: "Can’t create a temporary file in the save folder '\(name)'. Choose a different save location.")
             }
         }
     }

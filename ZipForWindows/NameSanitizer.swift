@@ -42,8 +42,8 @@ nonisolated enum NameSanitizer {
                 scalars.append(u)
             }
         }
-        if hadForbidden { reasons.append("Windows 금지 문자(< > : \" | ? * \\)를 _ 로 바꿈") }
-        if hadControl { reasons.append("제어문자를 _ 로 바꿈") }
+        if hadForbidden { reasons.append(String(localized: "Replaced Windows-forbidden characters (< > : \" | ? * \\) with _")) }
+        if hadControl { reasons.append(String(localized: "Replaced control characters with _")) }
 
         // 3. 끝의 공백·마침표
         var trailingFixed = false
@@ -53,7 +53,7 @@ nonisolated enum NameSanitizer {
             i -= 1
             trailingFixed = true
         }
-        if trailingFixed { reasons.append("이름 끝의 공백·마침표를 _ 로 바꿈(Windows 는 끝 공백·마침표를 허용하지 않음)") }
+        if trailingFixed { reasons.append(String(localized: "Replaced trailing spaces and periods with _ (Windows doesn’t allow them)")) }
 
         var name = String(String.UnicodeScalarView(scalars))
 
@@ -63,7 +63,7 @@ nonisolated enum NameSanitizer {
         let stemTrimmed = stem.trimmingCharacters(in: .whitespaces)
         if reservedNames.contains(stemTrimmed.uppercased()) {
             name = "_" + name
-            reasons.append("Windows 예약 이름이라 앞에 _ 를 붙임")
+            reasons.append(String(localized: "Added _ in front because it is a Windows reserved name"))
         }
 
         return (nfc(name), reasons, nfcApplied)

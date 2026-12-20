@@ -1,0 +1,1530 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ %@%@" : {
+      "shouldTranslate" : false
+    },
+    "%@ / %@" : {
+      "shouldTranslate" : false
+    },
+    "%@ renamed to %@. Reason: %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 에서 %@ 로. 이유: %@"
+          }
+        }
+      }
+    },
+    "%@ → %@\n%@" : {
+      "shouldTranslate" : false
+    },
+    "%lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld / %lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld percent" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld퍼센트"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+      "shouldTranslate" : false
+    },
+    "'%@' could not be found" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'%@' 을(를) 찾을 수 없습니다"
+          }
+        }
+      }
+    },
+    "'%@' reaches the 4 GB limit. zip64 is not supported, so it can’t be created." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'%@' 의 크기가 4 GB 한계에 이릅니다. zip64 는 지원하지 않아 만들 수 없습니다."
+          }
+        }
+      }
+    },
+    "'%@' replaces the items inside it (%lld)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'%@' 가 하위 항목 %lld개를 대신합니다"
+          }
+        }
+      }
+    },
+    ".zip" : {
+      "shouldTranslate" : false
+    },
+    "A file with that name exists, so it will be named '%@'" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 이름이 있어 '%@' 으로 만듭니다"
+          }
+        }
+      }
+    },
+    "About %lld min %lld sec left" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남은 시간 약 %lld분 %lld초"
+          }
+        }
+      }
+    },
+    "About %lld sec left" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남은 시간 약 %lld초"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가"
+          }
+        }
+      }
+    },
+    "Add selected items to the compression list" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고른 항목을 압축 대상에 추가"
+          }
+        }
+      }
+    },
+    "Add selected items to the compression list (⌥⌘→)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고른 항목을 압축 대상에 추가 (⌥⌘→)"
+          }
+        }
+      }
+    },
+    "Add to Compression List" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 대상에 추가"
+          }
+        }
+      }
+    },
+    "Added _ in front because it is a Windows reserved name" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows 예약 이름이라 앞에 _ 를 붙임"
+          }
+        }
+      }
+    },
+    "Added a number because the same folder has a name that differs only in case (or becomes identical after cleanup)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 폴더에 대소문자만 다른(또는 정리하면 같아지는) 이름이 있어 번호를 붙임"
+          }
+        }
+      }
+    },
+    "Almost done" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "곧 끝납니다"
+          }
+        }
+      }
+    },
+    "Already in the list" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미 목록에 있는 항목입니다"
+          }
+        }
+      }
+    },
+    "Already included in '%@'" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미 '%@' 에 들어 있습니다"
+          }
+        }
+      }
+    },
+    "Archive" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뒤로"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "취소"
+          }
+        }
+      }
+    },
+    "Cancel compression" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 취소"
+          }
+        }
+      }
+    },
+    "Cancelled" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "취소함"
+          }
+        }
+      }
+    },
+    "Cancelled." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "취소했습니다."
+          }
+        }
+      }
+    },
+    "Can’t create a temporary file in the save folder '%@'. Choose a different save location." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'%@' 저장 폴더에 임시 파일을 만들 수 없습니다. 다른 저장 위치를 고르세요."
+          }
+        }
+      }
+    },
+    "Can’t save to this folder" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 폴더에 저장할 수 없습니다"
+          }
+        }
+      }
+    },
+    "Change Save Location" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장 위치 바꾸기"
+          }
+        }
+      }
+    },
+    "Choose" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택"
+          }
+        }
+      }
+    },
+    "Choose Files…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 고르기…"
+          }
+        }
+      }
+    },
+    "Choose a folder to save the zip in" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zip 을 저장할 폴더를 고르세요"
+          }
+        }
+      }
+    },
+    "Choose files or folders to add to the compression list" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 대상에 추가할 파일이나 폴더를 고르세요"
+          }
+        }
+      }
+    },
+    "Choose items to compress, then press Compress" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 대상을 고르고 압축을 누르세요"
+          }
+        }
+      }
+    },
+    "Choose result list" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결과 목록 고르기"
+          }
+        }
+      }
+    },
+    "Clear search" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검색어 지우기"
+          }
+        }
+      }
+    },
+    "Collapse Panel" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "패널 접기"
+          }
+        }
+      }
+    },
+    "Collapse bottom panel" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아래 패널 접기"
+          }
+        }
+      }
+    },
+    "Compress" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축"
+          }
+        }
+      }
+    },
+    "Compressing" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 중"
+          }
+        }
+      }
+    },
+    "Compression --" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축률 --"
+          }
+        }
+      }
+    },
+    "Compression -- (larger than original)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축률 --(원본보다 큼)"
+          }
+        }
+      }
+    },
+    "Compression List" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 대상"
+          }
+        }
+      }
+    },
+    "Compression is in progress. Please change this when it finishes." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 압축 중입니다. 끝난 뒤 바꿔 주세요."
+          }
+        }
+      }
+    },
+    "Compression is in progress. Please choose again when it finishes." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 압축 중입니다. 끝난 뒤 다시 고르세요."
+          }
+        }
+      }
+    },
+    "Compression is in progress. Please drop again when it finishes." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 압축 중입니다. 끝난 뒤 다시 놓아 주세요."
+          }
+        }
+      }
+    },
+    "Compression is in progress. Quitting will delete the file being created." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 중입니다. 종료하면 만들던 파일을 지웁니다."
+          }
+        }
+      }
+    },
+    "Compression list" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 대상 목록"
+          }
+        }
+      }
+    },
+    "Compression progress" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 진행"
+          }
+        }
+      }
+    },
+    "Compression: %lld%% smaller" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축률 %lld%% 줄어듦"
+          }
+        }
+      }
+    },
+    "Created %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 을 만들었습니다"
+          }
+        }
+      }
+    },
+    "Current Folder" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 보는 폴더"
+          }
+        }
+      }
+    },
+    "Date Modified" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수정일"
+          }
+        }
+      }
+    },
+    "Desktop" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "데스크탑"
+          }
+        }
+      }
+    },
+    "Dismiss cancellation notice" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "취소 안내 닫기"
+          }
+        }
+      }
+    },
+    "Dismiss error" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오류 닫기"
+          }
+        }
+      }
+    },
+    "Document" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문서"
+          }
+        }
+      }
+    },
+    "Documents" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문서"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        }
+      }
+    },
+    "Downloads" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다운로드"
+          }
+        }
+      }
+    },
+    "Drag items from the left, or press ›" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "왼쪽에서 끌어 놓거나 › 를 누르세요"
+          }
+        }
+      }
+    },
+    "Drop here to add" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "여기로 끌어 놓아 추가"
+          }
+        }
+      }
+    },
+    "Error" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오류"
+          }
+        }
+      }
+    },
+    "Error while processing '%@': %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'%@' 처리 중 오류: %@"
+          }
+        }
+      }
+    },
+    "Estimating time left…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남은 시간 계산 중…"
+          }
+        }
+      }
+    },
+    "Expand Panel" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "패널 펼치기"
+          }
+        }
+      }
+    },
+    "Expand bottom panel" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아래 패널 펼치기"
+          }
+        }
+      }
+    },
+    "Favorites" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "즐겨찾기"
+          }
+        }
+      }
+    },
+    "File to create: %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "만들 파일: %@"
+          }
+        }
+      }
+    },
+    "Files" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일"
+          }
+        }
+      }
+    },
+    "Finishing…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마무리하는 중…"
+          }
+        }
+      }
+    },
+    "Folder" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더"
+          }
+        }
+      }
+    },
+    "Folder contents" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더 내용"
+          }
+        }
+      }
+    },
+    "Folders" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더"
+          }
+        }
+      }
+    },
+    "Forward" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앞으로"
+          }
+        }
+      }
+    },
+    "Home" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈"
+          }
+        }
+      }
+    },
+    "Idle" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대기"
+          }
+        }
+      }
+    },
+    "Items: %lld · %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개 · %@"
+          }
+        }
+      }
+    },
+    "Items: %lld · Calculating…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개 · 계산 중…"
+          }
+        }
+      }
+    },
+    "Items: %lld · Selected: %lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개 항목 · %lld개 선택"
+          }
+        }
+      }
+    },
+    "Items: %lld · Size unavailable" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개 · 크기 계산 못 함"
+          }
+        }
+      }
+    },
+    "Kind" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종류"
+          }
+        }
+      }
+    },
+    "Last: %@ · Files: %lld · zip %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바로 전: %@ · 파일 %lld개 · zip %@"
+          }
+        }
+      }
+    },
+    "Links are not added to the archive ('%@')" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "링크는 압축에 담지 않습니다 ('%@')"
+          }
+        }
+      }
+    },
+    "List" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목록"
+          }
+        }
+      }
+    },
+    "Locations" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위치"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름"
+          }
+        }
+      }
+    },
+    "No names match '%@'" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'%@' 와 맞는 이름이 없습니다"
+          }
+        }
+      }
+    },
+    "No renamed items" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바뀐 이름이 없습니다"
+          }
+        }
+      }
+    },
+    "No skipped items" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건너뛴 항목이 없습니다"
+          }
+        }
+      }
+    },
+    "No warnings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "경고가 없습니다"
+          }
+        }
+      }
+    },
+    "Not a regular file (socket, device, etc.)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일반 파일이 아님(소켓·장치 등)"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인"
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "열기"
+          }
+        }
+      }
+    },
+    "Original Size" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래 크기"
+          }
+        }
+      }
+    },
+    "Other Location…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 위치…"
+          }
+        }
+      }
+    },
+    "Path %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "경로 %@"
+          }
+        }
+      }
+    },
+    "Path is %lld characters long (Windows allows about 260): %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "경로가 %lld자로 깁니다(Windows 는 약 260자까지): %@"
+          }
+        }
+      }
+    },
+    "Preparing…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비 중…"
+          }
+        }
+      }
+    },
+    "Preview zip" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zip 열어 보기"
+          }
+        }
+      }
+    },
+    "Progress & Results" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진행·결과"
+          }
+        }
+      }
+    },
+    "Quit" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종료"
+          }
+        }
+      }
+    },
+    "Remove %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 빼기"
+          }
+        }
+      }
+    },
+    "Remove All" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모두 빼기"
+          }
+        }
+      }
+    },
+    "Remove all items from the compression list" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 대상 모두 빼기"
+          }
+        }
+      }
+    },
+    "Remove from the compression list" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 대상에서 빼기"
+          }
+        }
+      }
+    },
+    "Remove selected items from the compression list" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고른 항목을 압축 대상에서 빼기"
+          }
+        }
+      }
+    },
+    "Remove selected items from the compression list (⌥⌘←)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고른 항목을 압축 대상에서 빼기 (⌥⌘←)"
+          }
+        }
+      }
+    },
+    "Renamed %lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바뀐 이름 %lld"
+          }
+        }
+      }
+    },
+    "Renamed on Windows" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows 에서 이름이 바뀝니다"
+          }
+        }
+      }
+    },
+    "Renamed on Windows: %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows 에서 이름이 바뀝니다: %@"
+          }
+        }
+      }
+    },
+    "Replaced Windows-forbidden characters (< > : \" | ? * \\) with _" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows 금지 문자(< > : \" | ? * \\)를 _ 로 바꿈"
+          }
+        }
+      }
+    },
+    "Replaced control characters with _" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제어문자를 _ 로 바꿈"
+          }
+        }
+      }
+    },
+    "Replaced trailing spaces and periods with _ (Windows doesn’t allow them)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름 끝의 공백·마침표를 _ 로 바꿈(Windows 는 끝 공백·마침표를 허용하지 않음)"
+          }
+        }
+      }
+    },
+    "Run compression" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 실행"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장"
+          }
+        }
+      }
+    },
+    "Save location" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장 위치"
+          }
+        }
+      }
+    },
+    "Saved %lld name(s) in Windows-style NFC (e.g. Korean)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한글 등 이름 %lld개를 Windows 방식(NFC)으로 저장했습니다"
+          }
+        }
+      }
+    },
+    "Search by name in this folder" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 폴더에서 이름으로 찾기"
+          }
+        }
+      }
+    },
+    "Search in This Folder" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 폴더에서 찾기"
+          }
+        }
+      }
+    },
+    "Show in Finder" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder 에서 보기"
+          }
+        }
+      }
+    },
+    "Show in Finder (⌘R)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder 에서 보기 (⌘R)"
+          }
+        }
+      }
+    },
+    "Show or Hide Hidden Files" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "숨김 파일 보기·감추기"
+          }
+        }
+      }
+    },
+    "Show or Hide Sidebar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사이드바 보기·숨기기"
+          }
+        }
+      }
+    },
+    "Show the created zip in Finder" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder 에서 만든 zip 보기"
+          }
+        }
+      }
+    },
+    "Sidebar %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사이드바 %@"
+          }
+        }
+      }
+    },
+    "Size" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "크기"
+          }
+        }
+      }
+    },
+    "Skipped %lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건너뜀 %lld"
+          }
+        }
+      }
+    },
+    "Skipped items already in the list: %lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미 목록에 있는 항목 %lld개는 건너뛰었습니다"
+          }
+        }
+      }
+    },
+    "Source Folder" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본 폴더"
+          }
+        }
+      }
+    },
+    "Symbolic link (not followed)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "심볼릭 링크(따라가지 않음)"
+          }
+        }
+      }
+    },
+    "The save folder '%@' could not be found." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'%@' 저장 폴더를 찾을 수 없습니다."
+          }
+        }
+      }
+    },
+    "The whole zip reaches the 4 GB limit. zip64 is not supported, so it can’t be created. Please compress in smaller parts." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zip 전체 크기가 4 GB 한계에 이릅니다. zip64 는 지원하지 않아 만들 수 없습니다. 나눠서 압축해 주세요."
+          }
+        }
+      }
+    },
+    "There are no files or folders to compress." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축할 파일이나 폴더가 없습니다."
+          }
+        }
+      }
+    },
+    "There are no files to add to the archive. (macOS metadata such as .DS_Store and ._*, and symbolic links, are excluded.)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축에 담을 파일이 없습니다. (.DS_Store·._* 같은 macOS 메타데이터와 심볼릭 링크는 제외됩니다.)"
+          }
+        }
+      }
+    },
+    "This folder can’t be read" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 폴더를 읽을 수 없습니다"
+          }
+        }
+      }
+    },
+    "This folder is empty" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비어 있는 폴더입니다"
+          }
+        }
+      }
+    },
+    "Too many items (%lld). zip64 is not supported, so one zip can hold at most 65,535 entries. Please compress in smaller parts." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "항목이 %lld개로 너무 많습니다. zip64 는 지원하지 않아 한 zip 에 65,535개까지만 담을 수 있습니다. 나눠서 압축해 주세요."
+          }
+        }
+      }
+    },
+    "Unavailable" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계산 못 함"
+          }
+        }
+      }
+    },
+    "Up" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위로"
+          }
+        }
+      }
+    },
+    "View zip contents with Quick Look" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick Look 으로 zip 내용 보기"
+          }
+        }
+      }
+    },
+    "Warnings %lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "경고 %lld"
+          }
+        }
+      }
+    },
+    "Writing zip" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zip 쓰기"
+          }
+        }
+      }
+    },
+    "You can also drop items from Finder" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder 에서 끌어 놓아도 됩니다"
+          }
+        }
+      }
+    },
+    "You don’t have permission to write to the save folder '%@'. Choose a different save location." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'%@' 저장 폴더에 쓸 권한이 없습니다. 다른 저장 위치를 고르세요."
+          }
+        }
+      }
+    },
+    "Zip Size" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zip 크기"
+          }
+        }
+      }
+    },
+    "Zip for Windows" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윈도우용 압축"
+          }
+        }
+      }
+    },
+    "Zip name" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zip 이름"
+          }
+        }
+      }
+    },
+    "macOS metadata (.DS_Store)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 메타데이터(.DS_Store)"
+          }
+        }
+      }
+    },
+    "macOS metadata (._ file)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 메타데이터(._ 파일)"
+          }
+        }
+      }
+    },
+    "macOS metadata (__MACOSX folder)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 메타데이터(__MACOSX 폴더)"
+          }
+        }
+      }
+    },
+    "marks names that change on Windows" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "표시는 Windows 에서 이름이 바뀝니다"
+          }
+        }
+      }
+    },
+    "to" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "에서"
+          }
+        }
+      }
+    },
+    "●" : {
+      "shouldTranslate" : false
+    }
+  },
+  "version" : "1.0"
+}

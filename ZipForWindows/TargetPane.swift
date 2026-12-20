@@ -22,8 +22,8 @@ struct TransferColumn: View {
             .buttonStyle(.plain)
             .disabled(browser.selection.isEmpty)
             .keyboardShortcut(.rightArrow, modifiers: [.command, .option])
-            .help("고른 항목을 압축 대상에 추가 (⌥⌘→)")
-            .accessibilityLabel("고른 항목을 압축 대상에 추가")
+            .help("Add selected items to the compression list (⌥⌘→)")
+            .accessibilityLabel("Add selected items to the compression list")
 
             Button {
                 target.remove(target.selection)
@@ -38,8 +38,8 @@ struct TransferColumn: View {
             .buttonStyle(.plain)
             .disabled(target.selection.isEmpty || zip.isWorking)
             .keyboardShortcut(.leftArrow, modifiers: [.command, .option])
-            .help("고른 항목을 압축 대상에서 빼기 (⌥⌘←)")
-            .accessibilityLabel("고른 항목을 압축 대상에서 빼기")
+            .help("Remove selected items from the compression list (⌥⌘←)")
+            .accessibilityLabel("Remove selected items from the compression list")
             Spacer()
         }
         .frame(width: 34)
@@ -90,7 +90,7 @@ struct TargetPane: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            Text("압축 대상").font(.headline).foregroundStyle(Theme.concrete)
+            Text("Compression List").font(.headline).foregroundStyle(Theme.concrete)
             Spacer()
             if target.items.isEmpty {
                 EmptyView()
@@ -98,12 +98,12 @@ struct TargetPane: View {
                 Text(summary)
                     .font(.caption)
                     .foregroundStyle(Theme.concrete.opacity(0.7))
-                Button("모두 빼기") { target.removeAll() }
+                Button("Remove All") { target.removeAll() }
                     .buttonStyle(.plain)
                     .font(.caption)
                     .foregroundStyle(Theme.orangeLight)
                     .disabled(zip.isWorking)
-                    .accessibilityLabel("압축 대상 모두 빼기")
+                    .accessibilityLabel("Remove all items from the compression list")
             }
         }
         .padding(.horizontal, 12)
@@ -113,9 +113,9 @@ struct TargetPane: View {
     private var summary: String {
         let n = target.items.count
         switch target.totalState {
-        case .known(let total): return "\(n)개 · \(Format.size(total))"
-        case .calculating: return "\(n)개 · 계산 중…"
-        case .unavailable: return "\(n)개 · 크기 계산 못 함"
+        case .known(let total): return String(localized: "Items: \(n) · \(Format.size(total))")
+        case .calculating: return String(localized: "Items: \(n) · Calculating…")
+        case .unavailable: return String(localized: "Items: \(n) · Size unavailable")
         }
     }
 
@@ -125,11 +125,11 @@ struct TargetPane: View {
                 .font(.system(size: 34))
                 .foregroundStyle(Theme.orange)
                 .accessibilityHidden(true)
-            Text("왼쪽에서 끌어 놓거나 › 를 누르세요")
+            Text("Drag items from the left, or press ›")
                 .font(.headline)
                 .foregroundStyle(Theme.concrete)
                 .multilineTextAlignment(.center)
-            Text("Finder 에서 끌어 놓아도 됩니다")
+            Text("You can also drop items from Finder")
                 .font(.caption)
                 .foregroundStyle(Theme.concrete.opacity(0.65))
         }
@@ -150,7 +150,7 @@ struct TargetPane: View {
                     target.remove([item.url])
                 }
             }
-            Text("여기로 끌어 놓아 추가")
+            Text("Drop here to add")
                 .font(.caption)
                 .foregroundStyle(Theme.concrete.opacity(0.5))
                 .frame(maxWidth: .infinity, minHeight: 34)
@@ -163,7 +163,7 @@ struct TargetPane: View {
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .onDeleteCommand { target.remove(target.selection) }
-        .accessibilityLabel("압축 대상 목록")
+        .accessibilityLabel("Compression list")
     }
 }
 
@@ -177,7 +177,7 @@ private struct TargetRow: View {
         switch size {
         case .known(let n): return Format.size(n)
         case .calculating: return "…"
-        case .unavailable: return "계산 못 함"
+        case .unavailable: return String(localized: "Unavailable")
         }
     }
 
@@ -211,8 +211,8 @@ private struct TargetRow: View {
             }
             .buttonStyle(.plain)
             .disabled(locked)
-            .help("압축 대상에서 빼기")
-            .accessibilityLabel("\(item.name) 빼기")
+            .help("Remove from the compression list")
+            .accessibilityLabel("Remove \(item.name)")
         }
         .help(item.url.path)
         .accessibilityElement(children: .contain)

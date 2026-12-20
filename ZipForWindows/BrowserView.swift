@@ -35,7 +35,7 @@ struct BrowserView: View {
                 Image(systemName: "lock.slash")
                     .font(.system(size: 32))
                     .foregroundStyle(Theme.live)
-                Text("이 폴더를 읽을 수 없습니다")
+                Text("This folder can’t be read")
                     .font(.headline)
                     .foregroundStyle(Theme.concrete)
                 Text(message)
@@ -44,7 +44,7 @@ struct BrowserView: View {
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 24)
                 if browser.canGoUp {
-                    Button("위로") { browser.goUp() }.buttonStyle(OutlineButtonStyle())
+                    Button("Up") { browser.goUp() }.buttonStyle(OutlineButtonStyle())
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -55,7 +55,7 @@ struct BrowserView: View {
             table
                 .overlay {
                     if browser.visibleItems.isEmpty {
-                        Text(browser.searchText.isEmpty ? "비어 있는 폴더입니다" : "'\(browser.searchText)' 와 맞는 이름이 없습니다")
+                        Text(browser.searchText.isEmpty ? String(localized: "This folder is empty") : String(localized: "No names match '\(browser.searchText)'"))
                             .foregroundStyle(Theme.concrete.opacity(0.5))
                     }
                 }
@@ -64,24 +64,24 @@ struct BrowserView: View {
 
     private var table: some View {
         Table(of: FileItem.self, selection: $browser.selection, sortOrder: $browser.sortOrder) {
-            TableColumn("이름", value: \.name) { item in
+            TableColumn("Name", value: \.name) { item in
                 NameCell(item: item)
             }
             .width(min: 120, ideal: 150)
-            TableColumn("수정일", value: \.modDateSort) { item in
+            TableColumn("Date Modified", value: \.modDateSort) { item in
                 Text(item.modDate.map { Self.dateFormatter.string(from: $0) } ?? "--")
                     .foregroundStyle(Theme.concrete.opacity(0.7))
                     .lineLimit(1)
             }
             .width(min: 92, ideal: 100, max: 120)
-            TableColumn("크기", value: \.sizeSort) { item in
+            TableColumn("Size", value: \.sizeSort) { item in
                 Text(Format.size(item.size))
                     .monospacedDigit()
                     .foregroundStyle(Theme.concrete.opacity(0.7))
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .width(min: 54, ideal: 58, max: 90)
-            TableColumn("종류", value: \.kind) { item in
+            TableColumn("Kind", value: \.kind) { item in
                 Text(item.kind)
                     .foregroundStyle(Theme.concrete.opacity(0.7))
                     .lineLimit(1)
@@ -95,9 +95,9 @@ struct BrowserView: View {
         }
         .contextMenu(forSelectionType: URL.self) { ids in
             if !ids.isEmpty {
-                Button("압축 대상에 추가") { target.add(Array(ids)) }
+                Button("Add to Compression List") { target.add(Array(ids)) }
                 if ids.count == 1, let item = browser.visibleItems.first(where: { $0.url == ids.first }), item.isDirectory {
-                    Button("열기") { browser.enter(item) }
+                    Button("Open") { browser.enter(item) }
                 }
             }
         } primaryAction: { ids in
@@ -108,17 +108,17 @@ struct BrowserView: View {
         .scrollContentBackground(.hidden)
         .tint(Theme.orange)
         .focused(focus, equals: .table)
-        .accessibilityLabel("폴더 내용")
+        .accessibilityLabel("Folder contents")
     }
 
     private var statusLine: some View {
         HStack(spacing: 12) {
-            Text("\(browser.totalCount)개 항목 · \(browser.selection.count)개 선택")
+            Text("Items: \(browser.totalCount) · Selected: \(browser.selection.count)")
                 .foregroundStyle(Theme.concrete.opacity(0.7))
             Spacer()
             HStack(spacing: 4) {
                 Text("●").foregroundStyle(Theme.orange)
-                Text("표시는 Windows 에서 이름이 바뀝니다")
+                Text("marks names that change on Windows")
                     .foregroundStyle(Theme.concrete.opacity(0.7))
             }
             .accessibilityElement(children: .combine)
@@ -147,8 +147,8 @@ private struct NameCell: View {
                 Text("●")
                     .font(.system(size: 9))
                     .foregroundStyle(Theme.orange)
-                    .help("Windows 에서 이름이 바뀝니다: " + item.renameReasons.joined(separator: "; "))
-                    .accessibilityLabel("Windows 에서 이름이 바뀝니다")
+                    .help(String(localized: "Renamed on Windows: \(item.renameReasons.joined(separator: "; "))"))
+                    .accessibilityLabel("Renamed on Windows")
             }
         }
     }

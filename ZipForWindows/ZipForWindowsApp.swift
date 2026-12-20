@@ -13,9 +13,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard ZipViewModel.shared.isWorking else { return .terminateNow }
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = "압축 중입니다. 종료하면 만들던 파일을 지웁니다."
-        alert.addButton(withTitle: "종료")
-        alert.addButton(withTitle: "취소")
+        alert.messageText = String(localized: "Compression is in progress. Quitting will delete the file being created.")
+        alert.addButton(withTitle: String(localized: "Quit"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
         guard alert.runModal() == .alertFirstButtonReturn else { return .terminateCancel }
         Task { @MainActor in
             await ZipViewModel.shared.cancelAndWait()   // 임시 파일(.part)을 지운 뒤에 끝낸다
@@ -30,7 +30,7 @@ struct ZipForWindowsApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
-        Window("윈도우용 압축", id: "workspace") {
+        Window("Zip for Windows", id: "workspace") {
             ContentView(browser: BrowserModel.shared, target: TargetListModel.shared, zip: ZipViewModel.shared)
                 .preferredColorScheme(.dark)
         }
@@ -47,14 +47,14 @@ struct AppCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
-            Button("파일 고르기…") {
+            Button("Choose Files…") {
                 TargetListModel.shared.chooseFiles(startingAt: BrowserModel.shared.currentURL)
             }
             .keyboardShortcut("o", modifiers: .command)
             .disabled(zip.isWorking)
         }
         CommandGroup(after: .toolbar) {
-            Button("숨김 파일 보기·감추기") {
+            Button("Show or Hide Hidden Files") {
                 BrowserModel.shared.toggleHidden()
             }
             .keyboardShortcut(".", modifiers: [.command, .shift])

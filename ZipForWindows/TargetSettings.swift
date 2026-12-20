@@ -42,12 +42,12 @@ struct TargetSettings: View {
         let preview = target.preview
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                Text("이름").font(.caption).foregroundStyle(Theme.concrete.opacity(0.65)).frame(width: 28, alignment: .leading)
+                Text("Name").font(.caption).foregroundStyle(Theme.concrete.opacity(0.65)).frame(width: 28, alignment: .leading)
                 HStack(spacing: 0) {
-                    TextField("압축", text: nameBinding)
+                    TextField("Archive", text: nameBinding)
                         .textFieldStyle(.plain)
                         .foregroundStyle(Theme.concrete)
-                        .accessibilityLabel("zip 이름")
+                        .accessibilityLabel("Zip name")
                     Text(".zip").foregroundStyle(Theme.concrete.opacity(0.5))
                 }
                 .padding(.horizontal, 8)
@@ -57,8 +57,8 @@ struct TargetSettings: View {
             }
             if let preview {
                 Text(preview.collided
-                     ? "같은 이름이 있어 '\(preview.url.lastPathComponent)' 으로 만듭니다"
-                     : "만들 파일: \(preview.url.lastPathComponent)")
+                     ? String(localized: "A file with that name exists, so it will be named '\(preview.url.lastPathComponent)'")
+                     : String(localized: "File to create: \(preview.url.lastPathComponent)"))
                     .font(.caption)
                     .foregroundStyle(preview.collided ? Theme.orangeLight : Theme.concrete.opacity(0.55))
                     .lineLimit(1)
@@ -66,13 +66,13 @@ struct TargetSettings: View {
                     .padding(.leading, 36)
             }
             HStack(spacing: 8) {
-                Text("저장").font(.caption).foregroundStyle(Theme.concrete.opacity(0.65)).frame(width: 28, alignment: .leading)
-                Picker("저장", selection: saveKindBinding) {
+                Text("Save").font(.caption).foregroundStyle(Theme.concrete.opacity(0.65)).frame(width: 28, alignment: .leading)
+                Picker("Save", selection: saveKindBinding) {
                     ForEach(SaveKind.allCases) { Text($0.title).tag($0) }
                 }
                 .labelsHidden()
                 .disabled(zip.isWorking)
-                .accessibilityLabel("저장 위치")
+                .accessibilityLabel("Save location")
             }
             if let preview {
                 Text(preview.url.deletingLastPathComponent().path)
@@ -83,7 +83,7 @@ struct TargetSettings: View {
                     .padding(.leading, 36)
                     .help(preview.url.deletingLastPathComponent().path)
                 if isFailedFolder(preview.url) {
-                    Label("이 폴더에 저장할 수 없습니다", systemImage: "exclamationmark.triangle")
+                    Label("Can’t save to this folder", systemImage: "exclamationmark.triangle")
                         .font(.caption)
                         .foregroundStyle(Theme.live)
                         .padding(.leading, 36)
@@ -92,13 +92,13 @@ struct TargetSettings: View {
             Button {
                 zip.start(target.urls, options: target.options(currentFolder: browser.currentURL))
             } label: {
-                Label("압축", systemImage: "doc.zipper")
+                Label("Compress", systemImage: "doc.zipper")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(FilledButtonStyle())
             .keyboardShortcut(.return, modifiers: .command)
             .disabled(target.items.isEmpty || zip.isWorking)
-            .accessibilityLabel("압축 실행")
+            .accessibilityLabel("Run compression")
         }
         .padding(12)
         // 대상·이름·저장 위치·왼쪽 폴더·작업 상태가 바뀔 때만 미리보기를 다시 계산한다(그릴 때마다 디스크를 보지 않는다)

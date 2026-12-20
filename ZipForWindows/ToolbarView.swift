@@ -34,18 +34,18 @@ struct ToolbarView: View {
                         .foregroundStyle(Theme.orange)
                 }
                 .accessibilityHidden(true)
-            Text("윈도우용 압축")
+            Text("Zip for Windows")
                 .font(.headline)
                 .foregroundStyle(Theme.concrete)
                 .fixedSize()
 
-            toolButton("sidebar.left", "사이드바 보기·숨기기") { sidebarVisible.toggle() }
+            toolButton("sidebar.left", "Show or Hide Sidebar") { sidebarVisible.toggle() }
             HStack(spacing: 2) {
-                toolButton("chevron.left", "뒤로", enabled: browser.canGoBack) { browser.goBack() }
+                toolButton("chevron.left", "Back", enabled: browser.canGoBack) { browser.goBack() }
                     .keyboardShortcut("[", modifiers: .command)
-                toolButton("chevron.right", "앞으로", enabled: browser.canGoForward) { browser.goForward() }
+                toolButton("chevron.right", "Forward", enabled: browser.canGoForward) { browser.goForward() }
                     .keyboardShortcut("]", modifiers: .command)
-                toolButton("chevron.up", "위로", enabled: browser.canGoUp) { browser.goUp() }
+                toolButton("chevron.up", "Up", enabled: browser.canGoUp) { browser.goUp() }
                     .keyboardShortcut(.upArrow, modifiers: .command)
             }
 
@@ -66,7 +66,7 @@ struct ToolbarView: View {
                             .padding(.horizontal, 4)
                             .fixedSize()   // 이름을 줄이지 않는다(넘치면 막대가 끝으로 스크롤된다)
                             .id(i == crumbs.count - 1 ? "last" : "crumb\(i)")
-                            .accessibilityLabel("경로 \(c.name)")
+                            .accessibilityLabel("Path \(c.name)")
                     }
                 }
                 .padding(.horizontal, 8)
@@ -83,17 +83,17 @@ struct ToolbarView: View {
                 Image(systemName: "magnifyingglass")
                     .foregroundStyle(Theme.steel)
                     .accessibilityHidden(true)
-                TextField("이 폴더에서 찾기", text: $browser.searchText)
+                TextField("Search in This Folder", text: $browser.searchText)
                     .textFieldStyle(.plain)
                     .focused(focus, equals: .search)
                     .foregroundStyle(Theme.concrete)
-                    .accessibilityLabel("이 폴더에서 이름으로 찾기")
+                    .accessibilityLabel("Search by name in this folder")
                 if !browser.searchText.isEmpty {
                     Button { browser.searchText = "" } label: {
                         Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.steel)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("검색어 지우기")
+                    .accessibilityLabel("Clear search")
                 }
             }
             .padding(.horizontal, 8)
@@ -116,7 +116,7 @@ struct ToolbarView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { proxy.scrollTo("last", anchor: .trailing) }
     }
 
-    private func toolButton(_ symbol: String, _ label: String, enabled: Bool = true,
+    private func toolButton(_ symbol: String, _ label: LocalizedStringKey, enabled: Bool = true,
                             action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)

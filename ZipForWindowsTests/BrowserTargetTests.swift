@@ -146,7 +146,7 @@ final class TargetListModelTests: XCTestCase {
         m.add([proj])
         XCTAssertEqual(m.add([proj.appendingPathComponent("a.bin")]), 0)
         XCTAssertEqual(m.items.count, 1)
-        XCTAssertEqual(m.notice, "이미 'proj' 에 들어 있습니다")
+        XCTAssertEqual(m.notice, "Already included in 'proj'")
     }
 
     func testParentReplacesChildren() {
@@ -155,7 +155,7 @@ final class TargetListModelTests: XCTestCase {
         XCTAssertEqual(m.items.count, 2)
         XCTAssertEqual(m.add([proj]), 1)
         XCTAssertEqual(m.items.map(\.name), ["proj"])
-        XCTAssertTrue(m.notice?.contains("하위 항목 2개를 대신합니다") == true, m.notice ?? "nil")
+        XCTAssertTrue(m.notice?.contains("replaces the items inside it (2)") == true, m.notice ?? "nil")
         // 이름이 접두사만 같은 형제는 하위가 아니다
         let sibling = root.appendingPathComponent("proj2")
         try? fm.createDirectory(at: sibling, withIntermediateDirectories: true)
@@ -182,7 +182,7 @@ final class TargetListModelTests: XCTestCase {
         m.add([proj])
         locked = true
         XCTAssertEqual(m.add([root.appendingPathComponent("solo.txt")]), 0)
-        XCTAssertTrue(m.notice?.contains("지금 압축 중입니다") == true)
+        XCTAssertTrue(m.notice?.contains("Compression is in progress") == true)
         m.remove([proj])
         XCTAssertEqual(m.items.count, 1)
         locked = false
@@ -249,16 +249,16 @@ extension TargetListModelTests {
         let m = TargetListModel()
         XCTAssertEqual(m.add([link]), 0)
         XCTAssertTrue(m.items.isEmpty)
-        XCTAssertTrue(m.notice?.contains("링크는 압축에 담지 않습니다") == true, m.notice ?? "nil")
+        XCTAssertTrue(m.notice?.contains("Links are not added") == true, m.notice ?? "nil")
     }
 
     func testNothingAddedExplainsWhy() {
         let m = TargetListModel()
         XCTAssertEqual(m.add([root.appendingPathComponent("없는파일.txt")]), 0)
-        XCTAssertTrue(m.notice?.contains("찾을 수 없습니다") == true, m.notice ?? "nil")
+        XCTAssertTrue(m.notice?.contains("could not be found") == true, m.notice ?? "nil")
         m.add([proj])
         XCTAssertEqual(m.add([proj]), 0)
-        XCTAssertTrue(m.notice?.contains("이미 목록에 있는") == true, m.notice ?? "nil")
+        XCTAssertTrue(m.notice?.contains("Already in the list") == true, m.notice ?? "nil")
     }
 
     func testPrivateAliasAndCaseAreSamePath() throws {
@@ -269,7 +269,7 @@ extension TargetListModelTests {
         XCTAssertEqual(m.add([proj]), 1)
         XCTAssertEqual(m.add([alt]), 0, "같은 폴더를 다른 경로로 넣어도 중복")
         XCTAssertEqual(m.add([alt.appendingPathComponent("a.bin")]), 0, "하위 항목도 거절")
-        XCTAssertTrue(m.notice?.contains("이미 'proj' 에 들어 있습니다") == true, m.notice ?? "nil")
+        XCTAssertTrue(m.notice?.contains("Already included in 'proj'") == true, m.notice ?? "nil")
         XCTAssertEqual(m.items.count, 1)
         // 대소문자 무시(대소문자를 구분하지 않는 볼륨에서만 같은 파일)
         let upper = root.appendingPathComponent("PROJ")
@@ -284,7 +284,7 @@ extension TargetListModelTests {
         m.add([proj, root.appendingPathComponent("solo.txt")])
         locked = true
         m.chooseFiles()      // 잠겨 있으면 패널을 열지 않고 안내만(열면 시험이 멈춘다)
-        XCTAssertTrue(m.notice?.contains("지금 압축 중입니다") == true)
+        XCTAssertTrue(m.notice?.contains("Compression is in progress") == true)
         m.removeAll()
         XCTAssertEqual(m.items.count, 2)
     }
@@ -292,7 +292,7 @@ extension TargetListModelTests {
     func testDefaultNameForRootFolder() {
         let m = TargetListModel()
         m.add([proj, root.appendingPathComponent("solo.txt")])
-        XCTAssertEqual(m.defaultName(currentFolder: URL(fileURLWithPath: "/")), "압축")
+        XCTAssertEqual(m.defaultName(currentFolder: URL(fileURLWithPath: "/")), "Archive")
     }
 
     func testMeasureSkipsMetadataAndReportsFailure() throws {
@@ -346,7 +346,7 @@ final class ZipBuilderOptionsTests: ZipTestCase {
         XCTAssertEqual(r2.zipURL.lastPathComponent, "내 압축 2.zip")
         // 이름 자체도 정리: 금지 문자·경로 구분자
         XCTAssertEqual(ZipBuilder.cleanBaseName("a:b/c?.ZIP"), "a_b_c_")
-        XCTAssertEqual(ZipBuilder.cleanBaseName("  "), "압축")
+        XCTAssertEqual(ZipBuilder.cleanBaseName("  "), "Archive")
         XCTAssertEqual(ZipBuilder.cleanBaseName("CON"), "_CON")
         let r3 = try ZipBuilder().build(inputs: [f], options: ZipOptions(outputDirectory: out, baseName: "x:y"))
         XCTAssertEqual(r3.zipURL.lastPathComponent, "x_y.zip")
@@ -361,7 +361,7 @@ final class ZipBuilderOptionsTests: ZipTestCase {
         let r = try ZipBuilder().build(inputs: [proj1, proj2, file])
         let entries = try assertValid(r.zipURL)
         XCTAssertEqual(names(entries), ["proj/", "proj/one.txt", "proj (2)/", "proj (2)/two.txt", "note.txt"])
-        XCTAssertEqual(r.zipURL.lastPathComponent, "압축.zip")
+        XCTAssertEqual(r.zipURL.lastPathComponent, "Archive.zip")
         XCTAssertEqual(r.renamed.count, 1)
         XCTAssertEqual(r.renamed.first?.renamed, "proj (2)")
     }
@@ -423,7 +423,7 @@ extension ZipBuilderOptionsTests {
         XCTAssertThrowsError(try ZipBuilder().build(inputs: [f], options: ZipOptions(outputDirectory: out))) { e in
             guard case ZipError.outputFolder(let url, .notWritable) = e else { return XCTFail("\(e)") }
             XCTAssertEqual(url.standardizedFileURL.path, out.standardizedFileURL.path)
-            XCTAssertTrue(e.localizedDescription.contains("권한"), e.localizedDescription)
+            XCTAssertTrue(e.localizedDescription.contains("permission"), e.localizedDescription)
             XCTAssertTrue(e.localizedDescription.contains("ro"))
         }
         XCTAssertEqual(try fm.contentsOfDirectory(atPath: out.path), [])
@@ -432,7 +432,7 @@ extension ZipBuilderOptionsTests {
         XCTAssertThrowsError(try ZipBuilder().build(inputs: [f], options: ZipOptions(outputDirectory: missing))) { e in
             guard case ZipError.outputFolder(let url, .missing) = e else { return XCTFail("\(e)") }
             XCTAssertEqual(url.standardizedFileURL.path, missing.standardizedFileURL.path)
-            XCTAssertTrue(e.localizedDescription.contains("찾을 수 없습니다"))
+            XCTAssertTrue(e.localizedDescription.contains("could not be found"))
             XCTAssertTrue(e.localizedDescription.contains("없음"))
         }
     }

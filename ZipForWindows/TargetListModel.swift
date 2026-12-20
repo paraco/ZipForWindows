@@ -23,10 +23,10 @@ enum SaveKind: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .source: return "원본 폴더"
-        case .current: return "지금 보는 폴더"
-        case .desktop: return "데스크탑"
-        case .custom: return "다른 위치…"
+        case .source: return String(localized: "Source Folder")
+        case .current: return String(localized: "Current Folder")
+        case .desktop: return String(localized: "Desktop")
+        case .custom: return String(localized: "Other Location…")
         }
     }
 }
@@ -73,7 +73,7 @@ final class TargetListModel: ObservableObject {
     @discardableResult
     func add(_ urls: [URL]) -> Int {
         if isLocked() {
-            showNotice("지금 압축 중입니다. 끝난 뒤 다시 놓아 주세요.")
+            showNotice(String(localized: "Compression is in progress. Please drop again when it finishes."))
             return 0
         }
         var added = 0
@@ -85,18 +85,18 @@ final class TargetListModel: ObservableObject {
             let url = raw.standardizedFileURL
             let name = url.lastPathComponent
             if (try? url.resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink == true {
-                note("링크는 압축에 담지 않습니다 ('\(name)')")
+                note(String(localized: "Links are not added to the archive ('\(name)')"))
                 continue
             }
             var isDir: ObjCBool = false
             guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir) else {
-                note("'\(name)' 을(를) 찾을 수 없습니다")
+                note(String(localized: "'\(name)' could not be found"))
                 continue
             }
             let key = PathKey.key(url)
             if items.contains(where: { $0.key == key }) { duplicates += 1; continue }
             if let parent = items.first(where: { $0.isDirectory && key.hasPrefix(PathKey.prefix($0.key)) }) {
-                note("이미 '\(parent.name)' 에 들어 있습니다")
+                note(String(localized: "Already included in '\(parent.name)'"))
                 continue
             }
             let covered = items.filter { $0.key.hasPrefix(PathKey.prefix(key)) }
@@ -105,14 +105,14 @@ final class TargetListModel: ObservableObject {
                 items.removeAll { ids.contains($0.url) }
                 selection.subtract(ids)
                 for id in ids { sizes[id] = nil }
-                note("'\(name)' 가 하위 항목 \(covered.count)개를 대신합니다")
+                note(String(localized: "'\(name)' replaces the items inside it (\(covered.count))"))
             }
             items.append(TargetItem(url: url, isDirectory: isDir.boolValue))
             added += 1
             computeSize(of: url)
         }
-        if duplicates == 1 { note("이미 목록에 있는 항목입니다") }
-        else if duplicates > 1 { note("이미 목록에 있는 항목 \(duplicates)개는 건너뛰었습니다") }
+        if duplicates == 1 { note(String(localized: "Already in the list")) }
+        else if duplicates > 1 { note(String(localized: "Skipped items already in the list: \(duplicates)")) }
         if !messages.isEmpty { showNotice(messages.joined(separator: " · ")) }
         return added
     }
@@ -120,7 +120,7 @@ final class TargetListModel: ObservableObject {
     func remove(_ ids: Set<URL>) {
         guard !ids.isEmpty else { return }
         if isLocked() {
-            showNotice("지금 압축 중입니다. 끝난 뒤 바꿔 주세요.")
+            showNotice(String(localized: "Compression is in progress. Please change this when it finishes."))
             return
         }
         items.removeAll { ids.contains($0.url) }
@@ -201,7 +201,7 @@ final class TargetListModel: ObservableObject {
     func defaultName(currentFolder: URL) -> String {
         if items.count == 1 { return items[0].name }
         let n = currentFolder.lastPathComponent
-        return (n.isEmpty || n == "/") ? "압축" : n
+        return (n.isEmpty || n == "/") ? String(localized: "Archive") : n
     }
 
     func effectiveName(currentFolder: URL) -> String {
@@ -237,8 +237,8 @@ final class TargetListModel: ObservableObject {
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true
         panel.allowsMultipleSelection = false
-        panel.prompt = "선택"
-        panel.message = "zip 을 저장할 폴더를 고르세요"
+        panel.prompt = String(localized: "Choose")
+        panel.message = String(localized: "Choose a folder to save the zip in")
         return panel.runModal() == .OK ? panel.url : nil
     }
 
@@ -261,15 +261,15 @@ final class TargetListModel: ObservableObject {
 
     func chooseFiles(startingAt folder: URL? = nil) {
         if isLocked() {
-            showNotice("지금 압축 중입니다. 끝난 뒤 다시 고르세요.")
+            showNotice(String(localized: "Compression is in progress. Please choose again when it finishes."))
             return
         }
         let panel = NSOpenPanel()
         panel.canChooseFiles = true
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = true
-        panel.prompt = "추가"
-        panel.message = "압축 대상에 추가할 파일이나 폴더를 고르세요"
+        panel.prompt = String(localized: "Add")
+        panel.message = String(localized: "Choose files or folders to add to the compression list")
         if let folder { panel.directoryURL = folder }
         if panel.runModal() == .OK { add(panel.urls) }
     }

@@ -34,9 +34,9 @@ nonisolated struct ZipBuilder: Sendable {
     }
 
     private static func isExcluded(_ name: String) -> String? {
-        if name == ".DS_Store" { return "macOS 메타데이터(.DS_Store)" }
-        if name.hasPrefix("._") { return "macOS 메타데이터(._ 파일)" }
-        if name == "__MACOSX" { return "macOS 메타데이터(__MACOSX 폴더)" }
+        if name == ".DS_Store" { return String(localized: "macOS metadata (.DS_Store)") }
+        if name.hasPrefix("._") { return String(localized: "macOS metadata (._ file)") }
+        if name == "__MACOSX" { return String(localized: "macOS metadata (__MACOSX folder)") }
         return nil
     }
 
@@ -56,7 +56,7 @@ nonisolated struct ZipBuilder: Sendable {
             collided = true
         }
         if collided {
-            reasons.append("같은 폴더에 대소문자만 다른(또는 정리하면 같아지는) 이름이 있어 번호를 붙임")
+            reasons.append(String(localized: "Added a number because the same folder has a name that differs only in case (or becomes identical after cleanup)"))
             name = candidate
         }
         plan.usedPaths.insert((zipParent + name).lowercased())
@@ -87,19 +87,19 @@ nonisolated struct ZipBuilder: Sendable {
             throw ZipError.io(displayPath, error.localizedDescription)
         }
         if values.isSymbolicLink == true {
-            plan.skipped.append(ZipSkip(path: displayPath, reason: "심볼릭 링크(따라가지 않음)"))
+            plan.skipped.append(ZipSkip(path: displayPath, reason: String(localized: "Symbolic link (not followed)")))
             return
         }
         let isDir = values.isDirectory == true
         if !isDir && values.isRegularFile != true {
-            plan.skipped.append(ZipSkip(path: displayPath, reason: "일반 파일이 아님(소켓·장치 등)"))
+            plan.skipped.append(ZipSkip(path: displayPath, reason: String(localized: "Not a regular file (socket, device, etc.)")))
             return
         }
 
         let name = allocate(component: original, zipParent: zipParent, originalParent: originalParent, plan: &plan)
         let zipPath = zipParent + name + (isDir ? "/" : "")
         if zipPath.count > pathWarningLength {
-            plan.warnings.append("경로가 \(zipPath.count)자로 깁니다(Windows 는 약 260자까지): \(zipPath)")
+            plan.warnings.append(String(localized: "Path is \(zipPath.count) characters long (Windows allows about 260): \(zipPath)"))
         }
         plan.entries.append(PlannedEntry(
             url: url, zipPath: zipPath, isDirectory: isDir,
@@ -143,7 +143,7 @@ nonisolated struct ZipBuilder: Sendable {
         var name = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         while name.lowercased().hasSuffix(".zip") { name = String(name.dropLast(4)) }
         name = name.replacingOccurrences(of: "/", with: "_")
-        if name.isEmpty { return "압축" }
+        if name.isEmpty { return String(localized: "Archive") }
         return NameSanitizer.sanitize(name).name
     }
 
@@ -151,7 +151,7 @@ nonisolated struct ZipBuilder: Sendable {
     static func outputURL(for inputs: [URL], options: ZipOptions = ZipOptions()) -> URL {
         let first = inputs[0]
         let dir = options.outputDirectory ?? first.deletingLastPathComponent()
-        let base = options.baseName.map(cleanBaseName) ?? (inputs.count == 1 ? first.lastPathComponent : "압축")
+        let base = options.baseName.map(cleanBaseName) ?? (inputs.count == 1 ? first.lastPathComponent : String(localized: "Archive"))
         let fm = FileManager.default
         var n = 1
         var url = dir.appendingPathComponent("\(base).zip")
@@ -359,7 +359,7 @@ nonisolated struct ZipBuilder: Sendable {
 
     private static func put(_ handle: FileHandle, _ data: Data) throws {
         do { try handle.write(contentsOf: data) } catch {
-            throw ZipError.io("zip 쓰기", error.localizedDescription)
+            throw ZipError.io(String(localized: "Writing zip"), error.localizedDescription)
         }
     }
 

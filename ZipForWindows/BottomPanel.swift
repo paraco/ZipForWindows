@@ -38,7 +38,7 @@ struct BottomPanel: View {
         case .working: return String(localized: "Compressing")
         case .finished: return String(localized: "Done")
         case .failed: return String(localized: "Error")
-        case .cancelled: return String(localized: "Cancelled")
+        case .cancelled: return String(localized: "Canceled")
         }
     }
 
@@ -153,9 +153,9 @@ private struct FinishedPanel: View {
     let report: ZipReport
 
     private var savedText: String {
-        guard report.originalSize > 0 else { return String(localized: "Compression --") }
+        guard report.originalSize > 0 else { return String(localized: "Compression: --") }
         let saved = 1 - Double(report.zipFileSize) / Double(report.originalSize)
-        return saved >= 0 ? String(localized: "Compression: \(Int((saved * 100).rounded()))% smaller") : String(localized: "Compression -- (larger than original)")
+        return saved >= 0 ? String(localized: "Compression: \(Int((saved * 100).rounded()))% smaller") : String(localized: "Compression: -- (larger than original)")
     }
 
     var body: some View {
@@ -276,7 +276,7 @@ private struct CancelledPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Cancelled.").foregroundStyle(Theme.steel)
+            Text("Canceled.").foregroundStyle(Theme.steel)
             Button("OK") { zip.reset() }
                 .buttonStyle(OutlineButtonStyle())
                 .accessibilityLabel("Dismiss cancellation notice")

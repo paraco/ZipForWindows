@@ -112,7 +112,7 @@ final class TargetListModel: ObservableObject {
             computeSize(of: url)
         }
         if duplicates == 1 { note(String(localized: "Already in the list")) }
-        else if duplicates > 1 { note(String(localized: "Skipped items already in the list: \(duplicates)")) }
+        else if duplicates > 1 { note(String(localized: "Skipped \(duplicates) items already in the list")) }
         if !messages.isEmpty { showNotice(messages.joined(separator: " · ")) }
         return added
     }
@@ -197,7 +197,7 @@ final class TargetListModel: ObservableObject {
 
     // MARK: 이름·저장 위치
 
-    /// 기본 이름: 대상이 하나면 그 이름, 여럿이면 지금 왼쪽 폴더 이름(루트나 빈 이름이면 `압축`).
+    /// 기본 이름: 대상이 하나면 그 이름, 여럿이면 지금 왼쪽 폴더 이름(루트나 빈 이름이면 `Archive` — 한국어 화면에서는 `압축`).
     func defaultName(currentFolder: URL) -> String {
         if items.count == 1 { return items[0].name }
         let n = currentFolder.lastPathComponent

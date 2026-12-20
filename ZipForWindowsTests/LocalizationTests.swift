@@ -49,7 +49,7 @@ final class LocalizationTests: XCTestCase {
         let ko = try XCTUnwrap(Bundle(path: path))
         XCTAssertEqual(ko.localizedString(forKey: "Archive", value: nil, table: nil), "압축")
         XCTAssertEqual(ko.localizedString(forKey: "Zip for Windows", value: nil, table: nil), "윈도우용 압축")
-        XCTAssertEqual(ko.localizedString(forKey: "Cancelled.", value: nil, table: nil), "취소했습니다.")
+        XCTAssertEqual(ko.localizedString(forKey: "Canceled.", value: nil, table: nil), "취소했습니다.")
         let fmt = ko.localizedString(forKey: "Items: %lld · Selected: %lld", value: nil, table: nil)
         XCTAssertEqual(String(format: fmt, 3, 1), "3개 항목 · 1개 선택")
         let pct = ko.localizedString(forKey: "Compression: %lld%% smaller", value: nil, table: nil)
@@ -59,6 +59,6 @@ final class LocalizationTests: XCTestCase {
     /// 시험은 영어로 돈다(스킴의 TestAction language = en). 화면 문구 함수가 영어를 내는지.
     func testEnglishIsTheDefault() {
         XCTAssertEqual(String(localized: "Archive"), "Archive")
-        XCTAssertEqual(ZipError.cancelled.errorDescription, "Cancelled.")
+        XCTAssertEqual(ZipError.cancelled.errorDescription, "Canceled.")
     }
 }

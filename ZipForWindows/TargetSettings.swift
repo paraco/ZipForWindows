@@ -57,7 +57,7 @@ struct TargetSettings: View {
             }
             if let preview {
                 Text(preview.collided
-                     ? String(localized: "A file with that name exists, so it will be named '\(preview.url.lastPathComponent)'")
+                     ? String(localized: "Name taken, will save as '\(preview.url.lastPathComponent)'")
                      : String(localized: "File to create: \(preview.url.lastPathComponent)"))
                     .font(.caption)
                     .foregroundStyle(preview.collided ? Theme.orangeLight : Theme.concrete.opacity(0.55))

@@ -72,7 +72,7 @@
     ".zip" : {
       "shouldTranslate" : false
     },
-    "A file with that name exists, so it will be named '%@'" : {
+    "Name taken, will save as '%@'" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
